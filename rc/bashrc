@@ -163,3 +163,29 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
+export DOCKER_GID=999
+export ARCH=amd64
+export ROS_DOMAIN_ID=44
+export LIBGL_ALWAYS_INDIRECT=0
+export PATH="/usr/lib/ccache:$PATH"
+
+export AIMLGIT_URL=https://aimlgit.aerovironment.com
+
+export GID=$(id -g)
+export PATH="/usr/lib/ccache:$PATH"
+export CCACHE_DIR="/home/joe/.ccache"
+export STACK_STARTER_VERSION=v2024.07.2
+
+if [ -z "$SSH_AUTH_SOCK" ]; then
+   # Check for a currently running instance of the agent
+   RUNNING_AGENT="`ps -ax | grep 'ssh-agent -s' | grep -v grep | wc -l | tr -d '[:space:]'`"
+   if [ "$RUNNING_AGENT" = "0" ]; then
+        # Launch a new instance of the agent
+        ssh-agent -s &> $HOME/.ssh/ssh-agent
+   fi
+   eval `cat $HOME/.ssh/ssh-agent`
+   ssh-add ~/.ssh/aimlgit.ed25519
+   ssh-add ~/.ssh/github.ed25519
+   ssh-add ~/.ssh/isg.ed25519
+fi
+
