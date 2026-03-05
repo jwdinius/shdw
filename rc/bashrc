@@ -139,27 +139,39 @@ fi
 export PKG_CONFIG_PATH=/usr/lib/pkgconfig
 export EDITOR=vim
 
-xhost +local:docker
+export HOSTNAME=$(hostname)
+xhost +${HOSTNAME}
+export DISPLAY=${HOSTNAME}:0
 
-alias vesc_tool="~/work/github/vesc_tool/build/lin/vesc_tool_3.00"
+#alias vesc_tool="~/work/github/vesc_tool/build/lin/vesc_tool_3.00"
 
 # Install Ruby Gems to ~/gems
 export GEM_HOME="$HOME/gems"
 export PATH="$HOME/gems/bin:$PATH"
-export CUDACXX=/usr/local/cuda/bin/nvcc
+#export CUDACXX=/usr/local/cuda/bin/nvcc
+export PATH="/opt/homebrew/bin:$PATH"
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/home/joe/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+__conda_setup="$('${HOME}/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/home/joe/anaconda3/etc/profile.d/conda.sh" ]; then
-        . "/home/joe/anaconda3/etc/profile.d/conda.sh"
+    if [ -f "${HOME}/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "${HOME}/anaconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/home/joe/anaconda3/bin:$PATH"
+        export PATH="${HOME}/anaconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+CONDA_SUBDIR=osx-arm64
 
+export UAVBOOK_HOME=${HOME}/Documents/work/uavbook/mavsim_python
+export UBUNTU_ARCH="arm64v8"
+conda config --set auto_activate_base false
+
+ssh-add --apple-use-keychain ~/.ssh/id_rsa
+ssh-add --apple-use-keychain ~/.ssh/dinius-nas_ed25519
+
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
